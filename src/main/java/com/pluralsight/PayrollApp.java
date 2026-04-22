@@ -1,19 +1,22 @@
 package com.pluralsight;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.*;
 import java.util.Scanner;
 
 
 public class PayrollApp {
     public static void main(String[] args) {
-//        Scanner sc = new Scanner(System.in);
-//        System.out.print("Enter the employee file name: ");
-//        String filename = sc.nextLine();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter the name of the file employee file to process: ");
+        String filename = sc.nextLine();
+        System.out.print("Enter the name of the payroll file to create: ");
+        String payrollName = sc.nextLine();
 
         try {
-            FileReader fileReader = new FileReader("src/employees.csv");
+            FileReader fileReader = new FileReader(filename);
             BufferedReader bufReader = new BufferedReader(fileReader);
+
+            FileWriter writer = new FileWriter(payrollName);
 
             String line = bufReader.readLine();
 
@@ -26,18 +29,21 @@ public class PayrollApp {
 
                 Employee worker = new Employee(id, name, hoursWorked, payRate);
 
-                System.out.printf("ID: %d | Name: %s | Gross Pay: $%.2f%n",
+                writer.write(String.format("ID: %d | Name: %s | Gross Pay: $%.2f%n",
                         worker.getEmployeeID(),
                         worker.getName(),
-                        worker.getGrossPay());
+                        worker.getGrossPay()));
+
             }
 
             bufReader.close();
-        }
-        catch (Exception e) {
+            writer.close();
+
+        } catch (Exception e) {
             e.printStackTrace();
             System.out.println("Could not read file");
         }
-
     }
 }
+
+
